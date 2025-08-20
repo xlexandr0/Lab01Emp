@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Items</h1>
+  <ul>
+    {% for item in items %}
+      <li>{{ item.name }} ({{ item.category.title }}) - {{ item.created_at|date:"d/m/Y" }}</li>
+    {% empty %}
+      <li>No items available.</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Categorías</h2>
+  <ul>
+    {% for category in categories %}
+      <li>{{ category.title }} - {{ category.created_at|date:"d/m/Y" }}</li>
+    {% empty %}
+      <li>No categories found.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
